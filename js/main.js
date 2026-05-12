@@ -13,7 +13,14 @@ form.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const texto = obterTextoTarefa();
+  const resultado = validarTarefa(texto);
+
+  if (!resultado.valida) {
+    exibirMensagem(resultado.Mensagem, "error");
+    return;
+  }
 
   adicionartarefaNaLista(texto);
+  exibirMensagem("tarefa adicionada com sucesso!", "sucesso");
   limparInput;
 });

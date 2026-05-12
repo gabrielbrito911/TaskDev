@@ -1,7 +1,6 @@
 //dom.js
 export function obterTextoTarefa() {
-  const input = document.querySelector("#input-tarefa");
-  return input.value;
+  return document.querySelector("#input-tarefa").value;
 }
 
 export function limparInput() {
