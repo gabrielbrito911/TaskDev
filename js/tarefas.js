@@ -1,5 +1,19 @@
 // este módulo é reponsavel por validar tarefa
 //
+let tarefas = [];
+
+//Função para adicionar  uma nova tarefa
+export function adicionarTarefa(texto) {
+  const tarefa = {
+    id: Date.now(),
+    texto: texto,
+    concluida: false,
+  };
+
+  tarefas: push(tarefa);
+  return tarefa;
+}
+
 export function validarTarefa(texto) {
   if (texto.trim() === "") {
     return {
@@ -17,6 +31,9 @@ export function validarTarefa(texto) {
 
   return {
     valida: true,
-    mensagem: "Tarefa válida.",
   };
+}
+
+export function obterTarefas() {
+  return tarefas;
 }

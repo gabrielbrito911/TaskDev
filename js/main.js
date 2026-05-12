@@ -1,14 +1,18 @@
+// importanto funções do módulo DOM
 import {
   obterTextoTarefa,
   limparInput,
-  adicionartarefaNaLista,
+  redenrizarTarefas,
   exibirMensagem,
 } from "./dom.js";
 
-import { validarTarefa } from "./tarefas.js";
+// Importando funções do módulo Tarefas
+import { validarTarefa, aducionartarefa, obterTarefas } from "./tarefas.js";
 
+// Selicionar o formulário pa ra adicionar em evento de submit
 const form = document.querySelector("#form-tarefa");
 
+//Evento de submit para adicionar um nova tarefa
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -20,7 +24,8 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  adicionartarefaNaLista(texto);
+  adicionartarefa(texto);
+  redenrizarTarefas(obterTarefas());
   exibirMensagem("tarefa adicionada com sucesso!", "sucesso");
   limparInput;
 });

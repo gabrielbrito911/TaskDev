@@ -7,13 +7,21 @@ export function limparInput() {
   document.querySelector("#input-tarefa").value = "";
 }
 
-export function adicionartarefaNaLista(texto) {
+// Funçao para  renderizar a lista de tarefa no DOM
+export function renderizarTarefas(tarefas) {
   const lista = document.querySelector("#lista-tarefas");
+  lista.innerHTML = "";
 
-  const li = document.createElement("li");
-  li.textContent = texto;
+  tarefas.forEach((tarefa) => {
+    const li = document.createElement("li");
+    li.style.textContent = tarefa.texto;
 
-  lista.appendChild(li);
+    if (tarefa.concluida) {
+      li.style.textDecoration = "line-through";
+    }
+
+    lista.appendChild(li);
+  });
 }
 
 // Função para exibir mensagens de validação ou para usuário
