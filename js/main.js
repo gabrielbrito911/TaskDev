@@ -1,18 +1,28 @@
-// importanto funções do módulo DOM
+// Importando funções do módulo DOM
 import {
   obterTextoTarefa,
   limparInput,
-  redenrizarTarefas,
+  renderizarTarefas,
   exibirMensagem,
+  exibirDica,
 } from "./dom.js";
 
 // Importando funções do módulo Tarefas
-import { validarTarefa, aducionartarefa, obterTarefas } from "./tarefas.js";
+import { validarTarefa, adicionarTarefa, obterTarefas } from "./tarefas.js";
 
-// Selicionar o formulário pa ra adicionar em evento de submit
+// Importando função para buscar dica
+import { buscarDica } from "./api.js";
+
+// Selicionar o formulário para adicionar um evento de submit
 const form = document.querySelector("#form-tarefa");
 
-//Evento de submit para adicionar um nova tarefa
+// Função para iniciar a aplicação, buscando uma dica e exibindo-a
+async function iniciarAplicacao() {
+  const dica = await buscarDica();
+  exibirDica(dica);
+}
+
+// Evento de submit para adicionar um nova tarefa
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -20,12 +30,15 @@ form.addEventListener("submit", function (event) {
   const resultado = validarTarefa(texto);
 
   if (!resultado.valida) {
-    exibirMensagem(resultado.Mensagem, "error");
+    exibirMensagem(resultado.mensagem, "erro");
     return;
   }
 
-  adicionartarefa(texto);
-  redenrizarTarefas(obterTarefas());
-  exibirMensagem("tarefa adicionada com sucesso!", "sucesso");
-  limparInput;
+  adicionarTarefa(texto);
+  renderizarTarefas(obterTarefas());
+  exibirMensagem("Tarefa adicionada com sucesso!", "sucesso");
+  limparInput();
 });
+
+// Inciar a aplicação ao carregar a página
+iniciarAplicacao();
