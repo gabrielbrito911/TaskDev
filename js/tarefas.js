@@ -1,8 +1,11 @@
-// este módulo é reponsavel por validar tarefa
-//
+// Este módulo é responsável por validar as tarefas antes de adiciona-las
+
+// Função para validar o texto da terefa, tem que ter ao menos 3 caracteres
+
+// Array para armazenar as tarefas
 let tarefas = [];
 
-//Função para adicionar  uma nova tarefa
+// Função para adicionar uma nova tarefa
 export function adicionarTarefa(texto) {
   const tarefa = {
     id: Date.now(),
@@ -10,10 +13,11 @@ export function adicionarTarefa(texto) {
     concluida: false,
   };
 
-  tarefas: push(tarefa);
+  tarefas.push(tarefa);
   return tarefa;
 }
 
+// Função para validar o texto da tarefa
 export function validarTarefa(texto) {
   if (texto.trim() === "") {
     return {
@@ -25,15 +29,14 @@ export function validarTarefa(texto) {
   if (texto.length < 3) {
     return {
       valida: false,
-      mensagema: "A tarefa deve ter ao menos 3 caracteres.",
+      mensagem: "A tarefa deve ter ao menos 3 caracteres.",
     };
   }
 
-  return {
-    valida: true,
-  };
+  return { valida: true };
 }
 
+// Função para obter todas as tarefas
 export function obterTarefas() {
   return tarefas;
 }

@@ -1,31 +1,41 @@
 <!doctype html>
 <html lang="pt-br">
   <head>
-    <link rel="stylesheet" href="/css/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/css/style.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="/js/main.js" defer type="module"></script>
     <title>TaskDev</title>
   </head>
   <body>
-    <h1>TaskDev</h1>
-    <p>Aplicação em desenvolvimento...</p>
-    <form id="form-tarefa">
-      <input
-        type="text"
-        id="input-tarefa"
-        placeholder="Digita uma tarefa..."
-        required
-      />
-      <button type="submit">Adicionar</button>
-    </form>
+    <div class="app">
+      <header class="app-header">
+        <h1>TaskDev</h1>
+      </header>
 
-    <ul id="lista-tarefas"></ul>
+      <main class="app-content">
+        <form id="form-tarefa" aria-label="Adicionar nova tarefa">
+          <input
+            type="text"
+            id="input-tarefa"
+            placeholder="Digite uma tarefa..."
+            aria-label="Descrição da tarefa"
+          />
+          <button type="submit">Adicionar</button>
+        </form>
+
+        <p id="mensagem" role="status" aria-live="polite"></p>
+
+        <ul id="lista-tarefas" aria-label="Lista de tarefas"></ul>
+
+        <p id="dica"></p>
+      </main>
+    </div>
   </body>
 </html>
